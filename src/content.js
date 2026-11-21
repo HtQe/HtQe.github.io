@@ -12,6 +12,13 @@ export const content = {
     badges: ['Flutter', 'Firebase', 'AWS Certified', 'SaaS Founder', 'Amman, Jordan'],
   },
 
+  about: {
+    // <b> words are the keywords the eye should catch first
+    statement: 'Most of what I build starts before the code: <b>the problem, the business, the people</b> who will use it. I build with <b>Flutter and Firebase</b>, and I run <b>my own SaaS</b>.',
+    // [number, label]
+    stats: [['3', 'Awards in 2026'], ['7', 'Certificates'], ['2', 'Roles today'], ['1', 'SaaS founded']],
+  },
+
   idea: {
     title: 'Idea → Product',
     // [num, step, keyword (always visible), detail (shown on hover/focus)]

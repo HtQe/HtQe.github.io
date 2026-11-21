@@ -3,8 +3,9 @@ import { content as c } from './content.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
 const link = (label, url) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
 const tip = (d) => (d ? `<p class="tip">${esc(d)}</p>` : '');
-const sec = (id, label, title, body, cls = '') =>
-  `<section id="${id}" class="sec ${cls}" data-t="${esc(label)}"><p class="eyebrow mono reveal">${esc(label)}</p><h2 class="reveal">${esc(title)}</h2>${body}</section>`;
+// tone alternates dark/cream bands so each section reads as its own scene
+const sec = (id, label, title, body, cls = '', tone = 'dark') =>
+  `<div class="band ${tone}"><section id="${id}" class="sec ${cls}" data-t="${esc(label)}"><p class="eyebrow mono reveal">${esc(label)}</p>${title ? `<h2 class="reveal">${esc(title)}</h2>` : ''}${body}</section></div>`;
 
 // Shared flow: numbered nodes on a line that draws itself; detail pops on hover/focus. item = [num, title, keyword, detail, live]
 const flow = (items, cls = '') =>
@@ -12,7 +13,17 @@ const flow = (items, cls = '') =>
     `<li class="hv${live ? ' live' : ''}" style="--i:${i}" tabindex="0"><span class="num"${/^[\d.]+%$/.test(n) ? ` data-count="${parseFloat(n)}"` : ''}>${esc(n)}</span><strong>${esc(t)}</strong><em>${esc(k)}</em>${tip(d)}</li>`).join('')}</ol>`;
 const chip = (t, d, cls = '') => `<li class="chip hv ${cls}" tabindex="0">${t}${tip(d)}</li>`;
 
-const idea = sec('idea', 'Idea', c.idea.title, flow(c.idea.steps));
+const about = sec('about', 'About', '',
+  `<p class="statement reveal">${c.about.statement}</p>
+   <div class="stats big-stats">${c.about.stats.map(([n, l]) => `<div class="stat reveal"><b data-count="${n}">${esc(n)}</b><span class="mono">${esc(l)}</span></div>`).join('')}</div>`, '', 'cream');
+
+// Pinned scenes: the section sticks to the screen and each scroll stretch reveals one step.
+const steps = c.idea.steps;
+const idea = sec('idea', 'Idea', c.idea.title,
+  `<div class="pin" style="--n:${steps.length}"><div class="stick">
+     <div class="scene">${steps.map(([n, t, k, d], i) => `<article class="step${i ? '' : ' on'}"><span class="mono">${esc(n)}</span><h3>${esc(t)}</h3><p class="kw">${esc(k)}</p><p class="det">${esc(d)}</p></article>`).join('')}</div>
+     <div class="bars">${steps.map(([, t], i) => `<button type="button" data-i="${i}" aria-label="${esc(t)}"></button>`).join('')}<i></i></div>
+   </div></div>`);
 
 const g = c.experience.gymini, t = c.experience.tulips;
 const exp = sec('experience', 'Experience', c.experience.title,
@@ -27,7 +38,7 @@ const exp = sec('experience', 'Experience', c.experience.title,
      ${flow(t.timeline, 'tight')}
      <ul class="chips">${t.points.map((p) => chip(esc(p))).join('')}</ul>
      <div class="ba"><span class="mono dim">Shipped</span><ul class="chips">${t.shipped.map((p) => chip(esc(p), '', 'win')).join('')}</ul></div>
-   </article>`);
+   </article>`, '', 'cream');
 
 const proof = sec('proof', 'Achievements', c.achievements.title,
   `<div class="grid cols3">${c.achievements.items.map(([r, h, o, d, img], i) => `<article class="card hv reveal" style="--i:${i}" tabindex="0">${img ? `<img class="shot" src="${esc(img)}" alt="${esc(h)}" loading="lazy">` : ""}<span class="rank">${esc(r)}</span><h3>${esc(h)}</h3><p class="mono dim">${esc(o)}</p>${tip(d)}</article>`).join('')}</div>`);
@@ -37,7 +48,7 @@ const count = (gs) => gs.reduce((n, x) => n + x.items.length, 0);
 const certHtml = sec('certs', 'Certifications', c.certifications.title,
   `<p class="big reveal"><b data-count="${count(certs)}">${count(certs)}</b> certificates <b data-count="${count(progs)}">${count(progs)}</b> programs</p>
    ${c.certifications.groups.map((gr) => `<div class="grp reveal"><h3>${esc(gr.org)}</h3><ul class="chips">${gr.items
-     .map(([n, d, u, x, img]) => chip(`${img ? `<img class="bdg" src="${esc(img)}" alt="" loading="lazy">` : ""}${link(n, u)}${d ? ` <span class="dim">${esc(d)}</span>` : ''}`, x, gr.programs ? 'pgm' : '')).join('')}</ul></div>`).join('')}`);
+     .map(([n, d, u, x, img]) => chip(`${img ? `<img class="bdg" src="${esc(img)}" alt="" loading="lazy">` : ""}${link(n, u)}${d ? ` <span class="dim">${esc(d)}</span>` : ''}`, x, gr.programs ? 'pgm' : '')).join('')}</ul></div>`).join('')}`, '', 'cream');
 
 const edu = sec('education', 'Education', c.education.title, flow(c.education.items));
 
@@ -54,7 +65,7 @@ const contact = sec('contact', 'Contact', ct.title,
      <button class="btn" type="submit">${esc(ct.button)}</button>
      <p id="meet-msg" class="mono" role="status"></p>
    </form>
-   <p class="links mono reveal">${[`<a href="mailto:${esc(ct.email)}">Email</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>`, 'contact');
+   <p class="links mono reveal">${[`<a href="mailto:${esc(ct.email)}">Email</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>`, 'contact', 'cream');
 
 // Endpoint comes from VITE_FORM_ENDPOINT (Formspree/Web3Forms, TODO). Without it, fall back to mailto.
 function initForm() {
@@ -113,11 +124,28 @@ function initTracker() {
   secs.forEach((s) => io.observe(s));
 }
 
+// Pinned idea scenes: scroll progress inside .pin picks the active step.
+function initPin() {
+  const pin = document.querySelector('.pin');
+  const steps = [...pin.querySelectorAll('.step')], bars = [...pin.querySelectorAll('.bars button')], fill = pin.querySelector('.bars i');
+  const span = () => pin.offsetHeight - innerHeight;
+  const update = () => {
+    const p = Math.min(Math.max(-pin.getBoundingClientRect().top / span(), 0), 0.9999), k = Math.floor(p * steps.length);
+    steps.forEach((s, i) => s.classList.toggle('on', i === k));
+    bars.forEach((b, i) => b.classList.toggle('done', i <= k));
+    fill.style.setProperty('--p', p.toFixed(3));
+  };
+  addEventListener('scroll', update, { passive: true });
+  bars.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: pin.getBoundingClientRect().top + scrollY + (i + 0.5) / steps.length * span() })));
+  update();
+}
+
 export function renderSections() {
-  document.getElementById('sections').innerHTML = idea + exp + proof + certHtml + edu + contact;
+  document.getElementById('sections').innerHTML = about + idea + exp + proof + certHtml + edu + contact;
   document.getElementById('footer').textContent = c.footer;
   initForm();
   initTracker();
+  initPin();
 
   const els = document.querySelectorAll('.reveal');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
