@@ -268,3 +268,7 @@ html[dir=rtl] .flow::after { transform-origin: right; }
   html[dir=rtl] .flow::after { border-right: 2px solid var(--lime); }
   html[dir=rtl] .flow li { text-align: start; }
 }
+
+/* brand logo */
+.logo img { display: block; width: calc(44 * var(--n)); height: calc(44 * var(--n)); border-radius: 50%; }
+.brand { display: block; width: min(380px, 80%); height: auto; margin-top: 3rem; }

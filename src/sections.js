@@ -65,7 +65,8 @@ const contact = sec('contact', c.ui.labels.contact, ct.title,
      <button class="btn" type="submit">${esc(ct.button)}</button>
      <p id="meet-msg" class="mono" role="status"></p>
    </form>
-   <p class="links mono reveal">${[`<a href="mailto:${esc(ct.email)}">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>`, 'contact', 'cream');
+   <p class="links mono reveal">${[`<a href="mailto:${esc(ct.email)}">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>
+   <img class="brand reveal" src="/logo-full.webp" alt="${esc(c.name)}" loading="lazy">`, 'contact', 'cream');
 
 // Endpoint comes from VITE_FORM_ENDPOINT (Formspree/Web3Forms, TODO). Without it, fall back to mailto.
 function initForm() {
