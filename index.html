@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huthaifa Eneizat — Flutter Developer & SaaS Founder | Amman, Jordan</title>
+  <meta name="description" content="Flutter developer and SaaS founder. I build mobile apps and Firebase backends for businesses in the MENA region." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/librecasloncondensed/v3/flUpRrasxYEyVwtcWIsbLunUPow3bHNaxvyEX6gqZQ.woff2" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+</head>
+<body class="loading">
+  <div id="loader" role="status">
+    <div class="ld-bar"><i id="ld-fill"></i></div>
+    <div class="ld-text mono"><span>LOADING</span> <span id="ld-pct">0%</span></div>
+    <div id="ld-start" hidden>
+      <p class="mono">Immerse me in</p>
+      <button id="start" class="start" type="button">[ START ]</button>
+    </div>
+    <button id="skip" class="skip mono" type="button">Skip intro</button>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="#hero" aria-label="Huthaifa, home">Huthaifa</a>
+    <ul class="links" id="links"></ul>
+    <div class="right">
+      <a class="chat" id="chat" href="#">CHAT</a>
+      <a class="pillbtn" id="cta" href="#contact"><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" aria-label="Intro">
+      <div class="cover">
+        <div class="plate" role="img" aria-label="Terracotta backdrop with dark agave leaves">
+          <video class="plate-vid" muted loop playsinline preload="auto" crossorigin="anonymous" aria-hidden="true"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_013821_69b8d7f5-48e9-43bb-8986-621494771aff.mp4"></video>
+        </div>
+      </div>
+      <div class="frame">
+        <h1 class="name" aria-label="Huthaifa Eneizat"><span aria-hidden="true">Huthaifa</span><span aria-hidden="true">Eneizat</span></h1>
+        <div class="man" role="img" aria-label="Portrait of Huthaifa Eneizat"><canvas id="man"></canvas></div>
+      </div>
+      <div class="fade"></div>
+      <p class="copy c1" data-copy="c1"></p>
+      <p class="copy c2" data-copy="c2"></p>
+      <p class="copy c3" data-copy="c3"></p>
+      <p class="copy c4" data-copy="c4"></p>
+      <ul class="badges" id="badges" aria-label="Skills"></ul>
+    </section>
+    <div id="sections"></div>
+  </main>
+  <footer id="footer" class="mono"></footer>
+
+  <button id="sound" class="pill mono" type="button" aria-pressed="false" hidden>SOUND OFF</button>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
