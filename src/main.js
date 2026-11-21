@@ -3,12 +3,17 @@ import { content } from './content.js';
 import { createPortrait } from './man.js';
 import { renderSections } from './sections.js';
 import { initSound, showPill } from './sound.js';
+import { lang, toggleLang } from './lang.js';
 
 const $ = (id) => document.getElementById(id);
 renderSections();
 const hero = $('hero');
 document.querySelectorAll('[data-copy]').forEach((e) => (e.innerHTML = content.hero.copy[e.dataset.copy].join('<br>')));
-$('links').innerHTML = ['Idea', 'Experience', 'Proof', 'Contact'].map((l) => `<li><a href="#${l.toLowerCase()}">${l}</a></li>`).join('');
+$('links').innerHTML = content.ui.nav.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('');
+document.title = content.ui.title;
+$('chat').textContent = content.ui.chat;
+$('lang').textContent = content.ui.switchTo;
+$('lang').addEventListener('click', toggleLang);
 $('chat').href = `mailto:${content.contact.email}`;
 $('cta').firstElementChild.textContent = content.contact.button;
 

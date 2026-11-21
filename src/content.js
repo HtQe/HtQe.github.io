@@ -1,7 +1,17 @@
 // All visible text lives here. `null` links are TODO — they render as plain text until filled.
-export const content = {
+import { lang } from './lang.js';
+import { ar } from './content.ar.js';
+
+const en = {
   name: 'Huthaifa Eneizat',
   subtitle: 'Flutter developer. SaaS founder. I turn ideas into products that run.',
+  ui: {
+    title: 'Huthaifa Eneizat — Flutter Developer & SaaS Founder | Amman, Jordan',
+    nav: [['idea', 'Idea'], ['experience', 'Experience'], ['proof', 'Proof'], ['contact', 'Contact']],
+    labels: { about: 'About', idea: 'Idea', experience: 'Experience', proof: 'Achievements', certs: 'Certifications', education: 'Education', contact: 'Contact' },
+    caseStudy: 'Case study', before: 'Before', shipped: 'Shipped', certificates: 'certificates', programs: 'programs', email: 'Email',
+    arrow: '→', chat: 'CHAT', switchTo: 'عربي', sound: ['SOUND ON', 'SOUND OFF'],
+  },
   hero: {
     copy: {
       c1: ['Flutter developer.', 'SaaS founder.', 'I turn ideas into', 'products that run.'],
@@ -149,3 +159,5 @@ export const content = {
   },
   footer: '© 2026 Huthaifa Eneizat · Amman, Jordan',
 };
+
+export const content = lang === 'ar' ? ar : en;

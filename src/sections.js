@@ -13,23 +13,23 @@ const flow = (items, cls = '') =>
     `<li class="hv${live ? ' live' : ''}" style="--i:${i}" tabindex="0"><span class="num"${/^[\d.]+%$/.test(n) ? ` data-count="${parseFloat(n)}"` : ''}>${esc(n)}</span><strong>${esc(t)}</strong><em>${esc(k)}</em>${tip(d)}</li>`).join('')}</ol>`;
 const chip = (t, d, cls = '') => `<li class="chip hv ${cls}" tabindex="0">${t}${tip(d)}</li>`;
 
-const about = sec('about', 'About', '',
+const about = sec('about', c.ui.labels.about, '',
   `<p class="statement reveal">${c.about.statement}</p>
    <div class="stats big-stats">${c.about.stats.map(([n, l]) => `<div class="stat reveal"><b data-count="${n}">${esc(n)}</b><span class="mono">${esc(l)}</span></div>`).join('')}</div>`, '', 'cream');
 
 // Pinned scenes: the section sticks to the screen and each scroll stretch reveals one step.
 const steps = c.idea.steps;
-const idea = sec('idea', 'Idea', c.idea.title,
+const idea = sec('idea', c.ui.labels.idea, c.idea.title,
   `<div class="pin" style="--n:${steps.length}"><div class="stick">
      <div class="scene">${steps.map(([n, t, k, d], i) => `<article class="step${i ? '' : ' on'}"><span class="mono">${esc(n)}</span><h3>${esc(t)}</h3><p class="kw">${esc(k)}</p><p class="det">${esc(d)}</p></article>`).join('')}</div>
      <div class="bars">${steps.map(([, t], i) => `<button type="button" data-i="${i}" aria-label="${esc(t)}"></button>`).join('')}<i></i></div>
    </div></div>`);
 
 const g = c.experience.gymini, t = c.experience.tulips;
-const exp = sec('experience', 'Experience', c.experience.title,
+const exp = sec('experience', c.ui.labels.experience, c.experience.title,
   `<article class="case reveal">
-     <header><span class="tag mono">Case study</span><h3>${esc(g.name)} <small class="mono">${esc(g.role)} · ${esc(g.period)}</small></h3></header>
-     <div class="ba"><span class="mono dim">Before</span><ul class="chips">${g.before.map(([x, d]) => chip(esc(x), d, 'x')).join('')}</ul><span class="arrow" aria-hidden="true">→</span><span class="chip win">${esc(g.after)}</span></div>
+     <header><span class="tag mono">${esc(c.ui.caseStudy)}</span><h3>${esc(g.name)} <small class="mono">${esc(g.role)} · ${esc(g.period)}</small></h3></header>
+     <div class="ba"><span class="mono dim">${esc(c.ui.before)}</span><ul class="chips">${g.before.map(([x, d]) => chip(esc(x), d, 'x')).join('')}</ul><span class="arrow" aria-hidden="true">${c.ui.arrow}</span><span class="chip win">${esc(g.after)}</span></div>
      ${flow(g.journey)}
      <div class="stats">${g.facts.map(([b, l, d]) => `<div class="stat hv" tabindex="0"><b>${esc(b)}</b><span class="mono">${esc(l)}</span>${tip(d)}</div>`).join('')}</div>
    </article>
@@ -37,24 +37,24 @@ const exp = sec('experience', 'Experience', c.experience.title,
      <header><h3>${esc(t.name)} <small class="mono">${esc(t.role)}</small></h3></header>
      ${flow(t.timeline, 'tight')}
      <ul class="chips">${t.points.map((p) => chip(esc(p))).join('')}</ul>
-     <div class="ba"><span class="mono dim">Shipped</span><ul class="chips">${t.shipped.map((p) => chip(esc(p), '', 'win')).join('')}</ul></div>
+     <div class="ba"><span class="mono dim">${esc(c.ui.shipped)}</span><ul class="chips">${t.shipped.map((p) => chip(esc(p), '', 'win')).join('')}</ul></div>
    </article>`, '', 'cream');
 
-const proof = sec('proof', 'Achievements', c.achievements.title,
+const proof = sec('proof', c.ui.labels.proof, c.achievements.title,
   `<div class="grid cols3">${c.achievements.items.map(([r, h, o, d, img], i) => `<article class="card hv reveal" style="--i:${i}" tabindex="0">${img ? `<img class="shot" src="${esc(img)}" alt="${esc(h)}" loading="lazy">` : ""}<span class="rank">${esc(r)}</span><h3>${esc(h)}</h3><p class="mono dim">${esc(o)}</p>${tip(d)}</article>`).join('')}</div>`);
 
 const progs = c.certifications.groups.filter((x) => x.programs), certs = c.certifications.groups.filter((x) => !x.programs);
 const count = (gs) => gs.reduce((n, x) => n + x.items.length, 0);
-const certHtml = sec('certs', 'Certifications', c.certifications.title,
-  `<p class="big reveal"><b data-count="${count(certs)}">${count(certs)}</b> certificates <b data-count="${count(progs)}">${count(progs)}</b> programs</p>
+const certHtml = sec('certs', c.ui.labels.certs, c.certifications.title,
+  `<p class="big reveal"><b data-count="${count(certs)}">${count(certs)}</b> ${esc(c.ui.certificates)} <b data-count="${count(progs)}">${count(progs)}</b> ${esc(c.ui.programs)}</p>
    ${c.certifications.groups.map((gr) => `<div class="grp reveal"><h3>${esc(gr.org)}</h3><ul class="chips">${gr.items
      .map(([n, d, u, x, img]) => chip(`${img ? `<img class="bdg" src="${esc(img)}" alt="" loading="lazy">` : ""}${link(n, u)}${d ? ` <span class="dim">${esc(d)}</span>` : ''}`, x, gr.programs ? 'pgm' : '')).join('')}</ul></div>`).join('')}`, '', 'cream');
 
-const edu = sec('education', 'Education', c.education.title, flow(c.education.items));
+const edu = sec('education', c.ui.labels.education, c.education.title, flow(c.education.items));
 
 const ct = c.contact;
 const f = ct.fields;
-const contact = sec('contact', 'Contact', ct.title,
+const contact = sec('contact', c.ui.labels.contact, ct.title,
   `${flow(ct.steps)}
    <form id="meet" class="reveal" novalidate>
      <label>${esc(f.name)}<input name="name" required autocomplete="name" /></label>
@@ -65,7 +65,7 @@ const contact = sec('contact', 'Contact', ct.title,
      <button class="btn" type="submit">${esc(ct.button)}</button>
      <p id="meet-msg" class="mono" role="status"></p>
    </form>
-   <p class="links mono reveal">${[`<a href="mailto:${esc(ct.email)}">Email</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>`, 'contact', 'cream');
+   <p class="links mono reveal">${[`<a href="mailto:${esc(ct.email)}">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>`, 'contact', 'cream');
 
 // Endpoint comes from VITE_FORM_ENDPOINT (Formspree/Web3Forms, TODO). Without it, fall back to mailto.
 function initForm() {

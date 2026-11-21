@@ -1,3 +1,4 @@
+import { content } from './content.js';
 // Tiny WebAudio blips. Audio only starts after a user gesture (START or the pill).
 let ctx, on = false, hum, humGain, pill;
 
@@ -15,7 +16,7 @@ function ensure() {
 }
 
 function render() {
-  pill.textContent = on ? 'SOUND ON' : 'SOUND OFF';
+  pill.textContent = content.ui.sound[on ? 0 : 1];
   pill.setAttribute('aria-pressed', String(on));
 }
 

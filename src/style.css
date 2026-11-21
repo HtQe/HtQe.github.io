@@ -246,3 +246,25 @@ ul, ol { padding-left: 1.1rem; }
 .bars i { display: none; }
 .eyebrow + h2 + .pin { margin-top: 0; }
 .band .chip.win, .band .chip:hover, .band .chip:focus { background: var(--lime); color: var(--bg); }
+
+/* ---- Arabic (html[lang=ar], dir=rtl) ---- */
+#lang { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; opacity: .95; transition: opacity .25s; }
+#lang:hover { opacity: .7; }
+html[dir=rtl] #hero, html[dir=rtl] .nav { direction: ltr; } /* hero and nav are positioned by design; only the text inside flips */
+html[lang=ar] .copy, html[lang=ar] .nav .right { direction: rtl; }
+html[lang=ar] #sections, html[lang=ar] #sections *, html[lang=ar] .copy, html[lang=ar] .badges, html[lang=ar] .links a, html[lang=ar] .chat, html[lang=ar] #lang, html[lang=ar] .pillbtn, html[lang=ar] #footer, html[lang=ar] .pill {
+  font-family: 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0; text-transform: none; }
+html[lang=ar] h2, html[lang=ar] h3, html[lang=ar] .rank, html[lang=ar] .stat b, html[lang=ar] .big b, html[lang=ar] .flow strong, html[lang=ar] .btn { font-weight: 600; }
+html[lang=ar] h2 { font-weight: 400; line-height: 1.2; }
+html[lang=ar] .step h3 { line-height: 1.15; }
+html[lang=ar] .statement { line-height: 1.5; font-size: clamp(1.6rem, 4.4vw, 3rem); max-width: 34ch; }
+html[lang=ar] .statement b { font-style: normal; font-weight: 600; }
+html[lang=ar] .tip { text-align: start; }
+html[dir=rtl] .hv:first-child > .tip { left: auto; right: 0; }
+html[dir=rtl] .hv:last-child > .tip { right: auto; left: 0; }
+html[dir=rtl] .flow::after { transform-origin: right; }
+@media (max-width: 760px) {
+  html[dir=rtl] .flow::before, html[dir=rtl] .flow::after { left: auto; right: 1.9rem; border-left: 0; border-right: 2px dashed var(--line); transform-origin: top; }
+  html[dir=rtl] .flow::after { border-right: 2px solid var(--lime); }
+  html[dir=rtl] .flow li { text-align: start; }
+}
