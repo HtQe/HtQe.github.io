@@ -49,3 +49,4 @@ $('loader').remove();
 document.body.classList.remove('loading');
 showPill();
 intro();
+portrait.ready.then(portrait.start); // particles gather as soon as the portrait is sampled
