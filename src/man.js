@@ -54,8 +54,8 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
 
   function draw(dt) {
     const k = dt * 60, damp = Math.pow(0.86, k), o = buf.data;
-    // dissolve progress follows the scroll (first ~30% of a screen), smoothed
-    dis += (Math.min(scrollY / (innerHeight * 0.3), 1) - dis) * Math.min(0.2 * k, 1);
+    // dissolve progress follows the scroll (first ~10% of a screen), smoothed
+    dis += (Math.min(scrollY / (innerHeight * 0.1), 1) - dis) * Math.min(0.4 * k, 1);
     if (dis > 0.995) { ctx.clearRect(0, 0, W, H); ctx.drawImage(sub, ox, oy); return; } // fully dissolved: just the photo
     o.fill(0);
     const a = ((1 - dis) * 255) | 0, drift = dis * 90;
