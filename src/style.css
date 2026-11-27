@@ -167,7 +167,7 @@ ul, ol { padding-left: 1.1rem; }
 .links a.on::after { transform: scaleX(1); }
 .btn { display: inline-block; border: 0; border-radius: 99px; padding: 1rem 2rem; text-decoration: none; font-family: 'Anton', sans-serif; font-size: 1.3rem; text-transform: uppercase; background: var(--lime); color: var(--pill-ink); transition: transform .25s, box-shadow .25s; }
 .btn:hover { transform: translateY(-4px); box-shadow: 0 10px 30px #50140047; }
-.links { margin-top: 1.5rem; }
+.mini-links { margin-top: 1.5rem; }
 #footer { text-align: center; padding: 3rem 1rem 4rem; opacity: .7; }
 
 /* contact form */

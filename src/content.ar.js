@@ -144,8 +144,8 @@ export const ar = {
     email: 'hothefh2016h@gmail.com',
     links: [
       ['LinkedIn', 'https://www.linkedin.com/in/huthaifa-eneizat'],
-      ['GitHub', null],
-      ['تحميل السيرة الذاتية', null],
+      ['GitHub', 'https://github.com/HtQe'],
+      ['تحميل السيرة الذاتية', '/Huthaifa-Eneizat-CV.pdf', 'download'],
     ],
   },
   footer: '© 2026 حذيفة عنيزات · عمّان، الأردن',

@@ -76,7 +76,7 @@ const contact = sec('contact', c.ui.labels.contact, ct.title,
      <button class="btn" type="submit">${esc(ct.button)}</button>
      <p id="meet-msg" class="mono" role="status"></p>
    </form>
-   <p class="links mono reveal">${[`<a href="${gmail(ct.email)}" target="_blank" rel="noopener">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>
+   <p class="mini-links mono reveal">${[`<a href="${gmail(ct.email)}" target="_blank" rel="noopener">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u, dl]) => (dl ? `<a href="${esc(asset(u))}" download="Huthaifa-Eneizat-CV.pdf">${esc(l)}</a>` : link(l, u)))].join(' · ')}</p>
    <img class="brand reveal" src="${asset('/logo-full.webp')}" alt="${esc(c.name)}" loading="lazy">`, 'contact', 'cream');
 
 // Endpoint comes from VITE_FORM_ENDPOINT (Formspree/Web3Forms, TODO). Without it, fall back to a Gmail compose window.

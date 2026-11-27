@@ -1,4 +1,4 @@
-// All visible text lives here. `null` links are TODO — they render as plain text until filled.
+// All visible text lives here. `null` links render as plain text until filled.
 import { lang } from './lang.js';
 import { ar } from './content.ar.js';
 
@@ -157,8 +157,8 @@ const en = {
     email: 'hothefh2016h@gmail.com',
     links: [
       ['LinkedIn', 'https://www.linkedin.com/in/huthaifa-eneizat'],
-      ['GitHub', null], // TODO
-      ['Download CV', null], // TODO
+      ['GitHub', 'https://github.com/HtQe'],
+      ['Download CV', '/Huthaifa-Eneizat-CV.pdf', 'download'], // 3rd item: a file that downloads instead of opening
     ],
   },
   footer: '© 2026 Huthaifa Eneizat · Amman, Jordan',
