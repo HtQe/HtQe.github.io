@@ -11,6 +11,12 @@ const sec = (id, label, title, body, cls = '', tone = 'dark') =>
 const flow = (items, cls = '') =>
   `<ol class="flow reveal ${cls}" style="--c:${items.length}">${items.map(([n, t, k, d, live], i) =>
     `<li class="hv${live ? ' live' : ''}" style="--i:${i}" tabindex="0"><span class="num"${/^[\d.]+%$/.test(n) ? ` data-count="${parseFloat(n)}"` : ''}>${esc(n)}</span><strong>${esc(t)}</strong><em>${esc(k)}</em>${tip(d)}</li>`).join('')}</ol>`;
+// Photo: the whole image always shows (contain) over a blurred copy of itself, so any orientation looks intentional.
+// Click opens the lightbox; photos sharing a group `g` can be paged through.
+const fig = (src, alt, cap = '', g = '') =>
+  `<figure class="fig"><button type="button" class="zoom" data-g="${esc(g)}" data-src="${esc(src)}" data-cap="${esc(cap || alt)}" aria-label="${esc(alt)}" style="--img:url('${esc(src)}')"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></button>${cap ? `<figcaption class="mono dim">${esc(cap)}</figcaption>` : ''}</figure>`;
+// Strip of photos at natural proportions; photos = [[src, caption, alt?], ...]. An empty list renders nothing.
+const gallery = (photos = [], g) => (photos.length ? `<div class="gal reveal">${photos.map(([src, cap, alt]) => fig(src, alt || cap, cap, g)).join('')}</div>` : '');
 const chip = (t, d, cls = '') => `<li class="chip hv ${cls}" tabindex="0">${t}${tip(d)}</li>`;
 
 const about = sec('about', c.ui.labels.about, '',
@@ -32,16 +38,18 @@ const exp = sec('experience', c.ui.labels.experience, c.experience.title,
      <div class="ba"><span class="mono dim">${esc(c.ui.before)}</span><ul class="chips">${g.before.map(([x, d]) => chip(esc(x), d, 'x')).join('')}</ul><span class="arrow" aria-hidden="true">${c.ui.arrow}</span><span class="chip win">${esc(g.after)}</span></div>
      ${flow(g.journey)}
      <div class="stats">${g.facts.map(([b, l, d]) => `<div class="stat hv" tabindex="0"><b>${esc(b)}</b><span class="mono">${esc(l)}</span>${tip(d)}</div>`).join('')}</div>
+     ${gallery(g.photos, 'gymini')}
    </article>
    <article class="case reveal">
      <header><h3>${esc(t.name)} <small class="mono">${esc(t.role)}</small></h3></header>
      ${flow(t.timeline, 'tight')}
      <ul class="chips">${t.points.map((p) => chip(esc(p))).join('')}</ul>
      <div class="ba"><span class="mono dim">${esc(c.ui.shipped)}</span><ul class="chips">${t.shipped.map((p) => chip(esc(p), '', 'win')).join('')}</ul></div>
+     ${gallery(t.photos, 'tulips')}
    </article>`, '', 'cream');
 
 const proof = sec('proof', c.ui.labels.proof, c.achievements.title,
-  `<div class="grid cols3">${c.achievements.items.map(([r, h, o, d, img], i) => `<article class="card hv reveal" style="--i:${i}" tabindex="0">${img ? `<img class="shot" src="${esc(img)}" alt="${esc(h)}" loading="lazy">` : ""}<span class="rank">${esc(r)}</span><h3>${esc(h)}</h3><p class="mono dim">${esc(o)}</p>${tip(d)}</article>`).join('')}</div>`);
+  `<div class="wins">${c.achievements.items.map(([r, h, o, d, img]) => `<article class="res reveal">${img ? fig(img, h, '', 'wins') : ''}<div class="res-txt"><span class="rank">${esc(r)}</span><h3>${esc(h)}</h3><p class="mono dim">${esc(o)}</p>${d ? `<p class="det">${esc(d)}</p>` : ''}</div></article>`).join('')}</div>`);
 
 const progs = c.certifications.groups.filter((x) => x.programs), certs = c.certifications.groups.filter((x) => !x.programs);
 const count = (gs) => gs.reduce((n, x) => n + x.items.length, 0);
@@ -141,12 +149,50 @@ function initPin() {
   update();
 }
 
+// One lightbox for every .zoom photo; arrows page through the photos of the same group.
+function initLightbox() {
+  const d = document.createElement('dialog');
+  d.className = 'lb';
+  d.innerHTML = '<figure><img alt=""><figcaption class="mono"></figcaption></figure><button class="x" type="button" aria-label="Close">✕</button><button class="p" type="button" aria-label="Previous">‹</button><button class="n" type="button" aria-label="Next">›</button>';
+  document.body.append(d);
+  const img = d.querySelector('img'), cap = d.querySelector('figcaption');
+  let set = [], k = 0;
+  const show = (i) => { k = (i + set.length) % set.length; const b = set[k]; img.src = b.dataset.src; img.alt = b.getAttribute('aria-label'); cap.textContent = b.dataset.cap; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.zoom');
+    if (b) { set = [...document.querySelectorAll('.zoom')].filter((z) => z.dataset.g === b.dataset.g); d.classList.toggle('one', set.length < 2); show(set.indexOf(b)); d.showModal(); }
+    else if (e.target === d || e.target.closest('.lb .x')) d.close();
+    else if (e.target.closest('.lb .p')) show(k - 1);
+    else if (e.target.closest('.lb .n')) show(k + 1);
+  });
+  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); });
+}
+
+// Tagline reveal: each word of the About statement lights up as it crosses the trigger line (once).
+function initStatement() {
+  const p = document.querySelector('.statement');
+  const wrap = (n) => {
+    if (n.nodeType !== 3) return [...n.childNodes].forEach(wrap);
+    const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach((w) => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); });
+    n.replaceWith(f);
+  };
+  [...p.childNodes].forEach(wrap);
+  const words = [...p.querySelectorAll('.w')];
+  words.forEach((w, i) => w.style.setProperty('--k', Math.min(i, 14)));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return words.forEach((w) => w.classList.add('on'));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -30% 0px' });
+  words.forEach((w) => io.observe(w));
+}
+
 export function renderSections() {
   document.getElementById('sections').innerHTML = about + idea + exp + proof + certHtml + edu + contact;
   document.getElementById('footer').textContent = c.footer;
   initForm();
   initTracker();
   initPin();
+  initLightbox();
+  initStatement();
 
   const els = document.querySelectorAll('.reveal');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {

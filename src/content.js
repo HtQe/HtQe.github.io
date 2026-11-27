@@ -69,6 +69,8 @@ const en = {
         ['AR', 'Renewal reminders', 'Automated Arabic reminders reach gym members, which pushes owners to keep their subscriptions active and reduces churn.'],
         ['Live', 'Market testing', 'Currently being tested in the market.'],
       ],
+      // photos: [['/gymini/1.jpg', 'caption', 'alt text (optional)'], ...]  files go in public/gymini/
+      photos: [],
     },
     tulips: {
       name: 'Tulips Technologies',
@@ -79,6 +81,8 @@ const en = {
       ],
       points: ['Flutter apps for clients in Jordan', 'Database design + Firebase backends', 'App screens and UI/UX', 'Sprint coordination, Jira verification'],
       shipped: ['Booking and queue management app', 'Branded mobile game'],
+      // photos: [['/tulips/1.jpg', 'caption'], ...]  files go in public/tulips/
+      photos: [],
     },
   },
 

@@ -60,6 +60,8 @@ export const ar = {
         ['عربي', 'تذكير بالتجديد', 'تذكيرات تجديد عربية تلقائية تصل أعضاء النادي، فتدفع المالكين للحفاظ على الاشتراكات وتقلل الانسحاب.'],
         ['مباشر', 'اختبار في السوق', 'قيد الاختبار في السوق حالياً.'],
       ],
+      // photos: [['/gymini/1.jpg', 'caption', 'alt text (optional)'], ...]  files go in public/gymini/
+      photos: [],
     },
     tulips: {
       name: 'Tulips Technologies',
@@ -70,6 +72,8 @@ export const ar = {
       ],
       points: ['تطبيقات Flutter لعملاء في الأردن', 'تصميم قواعد البيانات وخلفيات Firebase', 'شاشات التطبيق وتجربة المستخدم', 'تنسيق السبرنتات والتحقق عبر Jira'],
       shipped: ['تطبيق حجوزات وإدارة طوابير', 'لعبة موبايل بهوية علامة تجارية'],
+      // photos: [['/tulips/1.jpg', 'caption'], ...]  files go in public/tulips/
+      photos: [],
     },
   },
 

@@ -180,7 +180,7 @@ ul, ol { padding-left: 1.1rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* scroll reveal */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s calc(var(--i, 0) * .15s), transform .7s calc(var(--i, 0) * .15s); }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * .15s), transform .7s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * .15s); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .start, .arrow, .live .num, #sections::before { animation: none; } .flow::after { transition: none; } .flow li { opacity: 1; transform: none; transition: none; } }
 
@@ -209,7 +209,6 @@ ul, ol { padding-left: 1.1rem; }
 }
 
 .bdg { height: 3.6rem; width: auto; margin: -1rem .4rem -1rem -.9rem; vertical-align: middle; }
-.shot { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center bottom; border-radius: 12px; margin-bottom: 1rem; }
 
 /* ---- inacio-style branch: alternating bands, pinned scenes, statement + stats ---- */
 #sections { background: #1c0b05; }
@@ -272,3 +271,45 @@ html[dir=rtl] .flow::after { transform-origin: right; }
 /* brand logo */
 .logo img { display: block; width: calc(44 * var(--n)); height: calc(44 * var(--n)); border-radius: 50%; }
 .brand { display: block; width: min(380px, 80%); height: auto; margin-top: 3rem; }
+
+/* ---- results: photos, achievement rows, galleries, lightbox, tagline reveal ---- */
+h2, h3, .statement { text-wrap: balance; }
+p { text-wrap: pretty; }
+.fig { margin: 0; display: grid; gap: .6rem; }
+.zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #000; cursor: zoom-in; aspect-ratio: 4 / 3; }
+.zoom::before { content: ''; position: absolute; inset: -24px; background: var(--img) center / cover; filter: blur(22px) brightness(.6); }
+.zoom img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.zoom:hover img, .zoom:focus-visible img { transform: scale(1.03); }
+.fig figcaption { font-size: .7rem; }
+
+.wins { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+.res { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; }
+.res:nth-child(even) .fig { order: 2; }
+.res:not(:has(.fig)) { grid-template-columns: 1fr; }
+.res .rank { font-size: clamp(3.4rem, 8vw, 6rem); }
+.res h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 0 0 .5rem; }
+.res .det { margin-top: 1rem; max-width: 40ch; opacity: .85; }
+
+.gal { display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .8rem; }
+.gal .fig { flex: none; scroll-snap-align: start; }
+.gal .zoom { width: auto; aspect-ratio: auto; height: clamp(180px, 26vw, 280px); }
+.gal .zoom::before { display: none; }
+.gal .zoom img { width: auto; max-width: 80vw; }
+
+.lb { max-width: none; max-height: none; width: 100%; height: 100%; border: 0; padding: 0; background: #000000e6; color: #fff8f1; }
+.lb::backdrop { background: #000000cc; backdrop-filter: blur(6px); }
+.lb figure { margin: 0; height: 100%; display: grid; grid-template-rows: 1fr auto; place-items: center; gap: .8rem; padding: 3.5rem 1rem 1.5rem; }
+.lb img { max-width: 100%; max-height: calc(100svh - 8rem); object-fit: contain; border-radius: 12px; }
+.lb figcaption { text-align: center; }
+.lb button { position: absolute; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1.5px solid #fff8f166; background: #00000066; font-size: 1.3rem; line-height: 1; }
+.lb .x { top: 1rem; right: 1rem; }
+.lb .p { left: 1rem; top: 50%; } .lb .n { right: 1rem; top: 50%; }
+.lb.one .p, .lb.one .n { display: none; }
+
+.statement .w { opacity: .3; transition: opacity .6s cubic-bezier(.22, 1, .36, 1) calc(var(--k, 0) * 30ms); }
+.statement .w.on { opacity: 1; }
+@media (max-width: 760px) {
+  .res { grid-template-columns: 1fr; }
+  .res:nth-child(even) .fig { order: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .statement .w, .zoom img { transition: none; opacity: 1; transform: none; } }
