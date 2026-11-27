@@ -46,14 +46,14 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
       hx[i] = ox + list[i * 3] + Math.random() * 2 - 1; hy[i] = oy + list[i * 3 + 1] + Math.random() * 2 - 1; // jitter breaks the grid look
       px[i] = hx[i] + (Math.random() - 0.5) * W * 1.3; py[i] = hy[i] + (Math.random() - 0.5) * H * 1.3; // scattered start
       dirx[i] = Math.random() * 2 - 1; diry[i] = Math.random() * 2 - 1; // each particle drifts its own way while dissolving
-      delay[i] = (1 - list[i * 3 + 1] / DH) * 0.5 + Math.random() * 0.5; // bottom gathers first
+      delay[i] = (1 - list[i * 3 + 1] / DH) * 0.2 + Math.random() * 0.15; // bottom gathers first
       col.set([s[list[i * 3 + 2]], s[list[i * 3 + 2] + 1], s[list[i * 3 + 2] + 2]], i * 3);
     }
     buf = ctx.createImageData(W, H);
   }
 
   function draw(dt) {
-    const k = dt * 60, damp = Math.pow(0.86, k), o = buf.data;
+    const k = dt * 60, damp = Math.pow(0.83, k), o = buf.data;
     // dissolve progress follows the scroll (first ~30% of a screen), smoothed
     dis += (Math.min(scrollY / (innerHeight * 0.3), 1) - dis) * Math.min(0.2 * k, 1);
     if (dis > 0.995) { ctx.clearRect(0, 0, W, H); ctx.drawImage(sub, ox, oy); return; } // fully dissolved: just the photo
@@ -61,7 +61,7 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
     const a = ((1 - dis) * 255) | 0, drift = dis * 90;
     for (let i = 0; i < N; i++) {
       if (t >= delay[i]) {
-        vx[i] += (hx[i] - px[i]) * 0.06 * k; vy[i] += (hy[i] - py[i]) * 0.06 * k;
+        vx[i] += (hx[i] - px[i]) * 0.12 * k; vy[i] += (hy[i] - py[i]) * 0.12 * k;
         const dx = px[i] - ptr.x, dy = py[i] - ptr.y, dd = Math.hypot(dx, dy);
         if (dd < RADIUS && dd > 0.01) { const f = (1 - dd / RADIUS) ** 2 * PUSH * k; vx[i] += (dx / dd) * f; vy[i] += (dy / dd) * f; }
         vx[i] *= damp; vy[i] *= damp;
