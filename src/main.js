@@ -1,7 +1,7 @@
 import './style.css';
 import { content } from './content.js';
 import { createPortrait } from './man.js';
-import { renderSections } from './sections.js';
+import { renderSections, gmail } from './sections.js';
 import { initSound, showPill } from './sound.js';
 import { lang, toggleLang } from './lang.js';
 
@@ -14,7 +14,9 @@ document.title = content.ui.title;
 $('chat').textContent = content.ui.chat;
 $('lang').textContent = content.ui.switchTo;
 $('lang').addEventListener('click', toggleLang);
-$('chat').href = `mailto:${content.contact.email}`;
+$('chat').href = gmail(content.contact.email);
+$('chat').target = '_blank';
+$('chat').rel = 'noopener';
 $('cta').firstElementChild.textContent = content.contact.button;
 
 const ICONS = [

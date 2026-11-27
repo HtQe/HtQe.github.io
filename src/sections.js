@@ -2,6 +2,8 @@ import { content as c } from './content.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
 const link = (label, url) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
+// Opens a Gmail compose window (new tab) instead of the system mail app.
+export const gmail = (to, subject = '', body = '') => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const tip = (d) => (d ? `<p class="tip">${esc(d)}</p>` : '');
 // tone alternates dark/cream bands so each section reads as its own scene
 const sec = (id, label, title, body, cls = '', tone = 'dark') =>
@@ -73,10 +75,10 @@ const contact = sec('contact', c.ui.labels.contact, ct.title,
      <button class="btn" type="submit">${esc(ct.button)}</button>
      <p id="meet-msg" class="mono" role="status"></p>
    </form>
-   <p class="links mono reveal">${[`<a href="mailto:${esc(ct.email)}">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>
+   <p class="links mono reveal">${[`<a href="${gmail(ct.email)}" target="_blank" rel="noopener">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>
    <img class="brand reveal" src="/logo-full.webp" alt="${esc(c.name)}" loading="lazy">`, 'contact', 'cream');
 
-// Endpoint comes from VITE_FORM_ENDPOINT (Formspree/Web3Forms, TODO). Without it, fall back to mailto.
+// Endpoint comes from VITE_FORM_ENDPOINT (Formspree/Web3Forms, TODO). Without it, fall back to a Gmail compose window.
 function initForm() {
   const form = document.getElementById('meet'), msg = document.getElementById('meet-msg');
   form.addEventListener('submit', async (e) => {
@@ -91,7 +93,7 @@ Email: ${data.email}
 Preferred time: ${data.when}
 
 ${data.topic}`;
-      location.href = `mailto:${ct.email}?subject=${encodeURIComponent('Meeting request')}&body=${encodeURIComponent(body)}`;
+      window.open(gmail(ct.email, 'Meeting request', body), '_blank', 'noopener');
       return;
     }
     msg.textContent = ct.sending;
@@ -101,7 +103,7 @@ ${data.topic}`;
       form.reset();
       msg.textContent = ct.thanks;
     } catch {
-      msg.innerHTML = `${esc(ct.error)} <a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`;
+      msg.innerHTML = `${esc(ct.error)} <a href="${gmail(ct.email)}" target="_blank" rel="noopener">${esc(ct.email)}</a>`;
     }
   });
 }
