@@ -2,11 +2,12 @@
 // They start scattered, gather into the portrait when the page opens, and scatter away from the pointer.
 // On the first scroll down they dissolve and the original portrait fades in (scroll back up and they re-form).
 // Also starts/stops the scene video.
+import { asset } from './asset.js';
 const W = 1440, H = 956, DH = 745; // canvas = design frame box; subject height in design units
 const STEP = 3, DOT = 2;           // grid spacing and dot size (frame px)
 const RADIUS = 120, PUSH = 9, REVEAL = 95; // pointer repel radius/strength; reveal circle radius      // pointer repel radius and strength
 
-export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
+export function createPortrait(canvas, plateVid, url = asset('/me-art.webp')) {
   const ctx = canvas.getContext('2d');
   canvas.width = W; canvas.height = H;
   const img = new Image();

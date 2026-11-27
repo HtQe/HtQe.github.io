@@ -1,4 +1,5 @@
 import { content as c } from './content.js';
+import { asset } from './asset.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
 const link = (label, url) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
@@ -15,7 +16,7 @@ const flow = (items, cls = '') =>
     `<li class="hv${live ? ' live' : ''}" style="--i:${i}" tabindex="0"><span class="num"${/^[\d.]+%$/.test(n) ? ` data-count="${parseFloat(n)}"` : ''}>${esc(n)}</span><strong>${esc(t)}</strong><em>${esc(k)}</em>${tip(d)}</li>`).join('')}</ol>`;
 // Photo: the whole image always shows (contain) over a blurred copy of itself, so any orientation looks intentional.
 // Click opens the lightbox; photos sharing a group `g` can be paged through.
-const fig = (src, alt, cap = '', g = '') =>
+const fig = (src0, alt, cap = '', g = '', src = asset(src0)) =>
   `<figure class="fig"><button type="button" class="zoom" data-g="${esc(g)}" data-src="${esc(src)}" data-cap="${esc(cap || alt)}" aria-label="${esc(alt)}" style="--img:url('${esc(src)}')"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></button>${cap ? `<figcaption class="mono dim">${esc(cap)}</figcaption>` : ''}</figure>`;
 // Strip of photos at natural proportions; photos = [[src, caption, alt?], ...]. An empty list renders nothing.
 const gallery = (photos = [], g) => (photos.length ? `<div class="gal reveal">${photos.map(([src, cap, alt]) => fig(src, alt || cap, cap, g)).join('')}</div>` : '');
@@ -58,7 +59,7 @@ const count = (gs) => gs.reduce((n, x) => n + x.items.length, 0);
 const certHtml = sec('certs', c.ui.labels.certs, c.certifications.title,
   `<p class="big reveal"><b data-count="${count(certs)}">${count(certs)}</b> ${esc(c.ui.certificates)} <b data-count="${count(progs)}">${count(progs)}</b> ${esc(c.ui.programs)}</p>
    ${c.certifications.groups.map((gr) => `<div class="grp reveal"><h3>${esc(gr.org)}</h3><ul class="chips">${gr.items
-     .map(([n, d, u, x, img]) => chip(`${img ? `<img class="bdg" src="${esc(img)}" alt="" loading="lazy">` : ""}${link(n, u)}${d ? ` <span class="dim">${esc(d)}</span>` : ''}`, x, gr.programs ? 'pgm' : '')).join('')}</ul></div>`).join('')}`, '', 'cream');
+     .map(([n, d, u, x, img]) => chip(`${img ? `<img class="bdg" src="${esc(asset(img))}" alt="" loading="lazy">` : ""}${link(n, u)}${d ? ` <span class="dim">${esc(d)}</span>` : ''}`, x, gr.programs ? 'pgm' : '')).join('')}</ul></div>`).join('')}`, '', 'cream');
 
 const edu = sec('education', c.ui.labels.education, c.education.title, flow(c.education.items));
 
@@ -76,7 +77,7 @@ const contact = sec('contact', c.ui.labels.contact, ct.title,
      <p id="meet-msg" class="mono" role="status"></p>
    </form>
    <p class="links mono reveal">${[`<a href="${gmail(ct.email)}" target="_blank" rel="noopener">${esc(c.ui.email)}</a>`, ...ct.links.map(([l, u]) => link(l, u))].join(' · ')}</p>
-   <img class="brand reveal" src="/logo-full.webp" alt="${esc(c.name)}" loading="lazy">`, 'contact', 'cream');
+   <img class="brand reveal" src="${asset('/logo-full.webp')}" alt="${esc(c.name)}" loading="lazy">`, 'contact', 'cream');
 
 // Endpoint comes from VITE_FORM_ENDPOINT (Formspree/Web3Forms, TODO). Without it, fall back to a Gmail compose window.
 function initForm() {
