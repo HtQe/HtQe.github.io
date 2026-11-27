@@ -1,5 +1,6 @@
 // Portrait layer: the cut-out illustration (public/me-art.webp) rebuilt as particles.
 // They start scattered, gather into the portrait when the page opens, and scatter away from the pointer.
+// On the first scroll down they dissolve and the original portrait fades in (scroll back up and they re-form).
 // Also starts/stops the scene video.
 const W = 1440, H = 956, DH = 745; // canvas = design frame box; subject height in design units
 const STEP = 3, DOT = 2;           // grid spacing and dot size (frame px)
@@ -10,7 +11,7 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
   canvas.width = W; canvas.height = H;
   const img = new Image();
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
-  let sub, ox, oy, rev = 0, lx = 0, ly = 0, N = 0, hx, hy, px, py, vx, vy, col, delay, buf, frame, started = false, t = 0;
+  let sub, ox, oy, dis = 0, dirx, diry, rev = 0, lx = 0, ly = 0, N = 0, hx, hy, px, py, vx, vy, col, delay, buf, frame, started = false, t = 0;
   const ptr = { x: -1e4, y: -1e4 };
   const maskCv = Object.assign(document.createElement('canvas'), { width: REVEAL * 2, height: REVEAL * 2 }), mask = maskCv.getContext('2d');
 
@@ -39,11 +40,12 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
     ox = (W - DW) / 2; oy = H - DH;
     for (let y = 0; y < DH; y += STEP) for (let x = 0; x < DW; x += STEP) if (s[(y * DW + x) * 4 + 3] > 128) list.push(x, y, (y * DW + x) * 4);
     N = list.length / 3;
-    [hx, hy, px, py, vx, vy, delay] = Array.from({ length: 7 }, () => new Float32Array(N));
+    [hx, hy, px, py, vx, vy, delay, dirx, diry] = Array.from({ length: 9 }, () => new Float32Array(N));
     col = new Uint8ClampedArray(N * 3);
     for (let i = 0; i < N; i++) {
       hx[i] = ox + list[i * 3] + Math.random() * 2 - 1; hy[i] = oy + list[i * 3 + 1] + Math.random() * 2 - 1; // jitter breaks the grid look
       px[i] = hx[i] + (Math.random() - 0.5) * W * 1.3; py[i] = hy[i] + (Math.random() - 0.5) * H * 1.3; // scattered start
+      dirx[i] = Math.random() * 2 - 1; diry[i] = Math.random() * 2 - 1; // each particle drifts its own way while dissolving
       delay[i] = (1 - list[i * 3 + 1] / DH) * 0.5 + Math.random() * 0.5; // bottom gathers first
       col.set([s[list[i * 3 + 2]], s[list[i * 3 + 2] + 1], s[list[i * 3 + 2] + 2]], i * 3);
     }
@@ -51,8 +53,12 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
   }
 
   function draw(dt) {
-    buf.data.fill(0);
     const k = dt * 60, damp = Math.pow(0.86, k), o = buf.data;
+    // dissolve progress follows the scroll (first ~30% of a screen), smoothed
+    dis += (Math.min(scrollY / (innerHeight * 0.3), 1) - dis) * Math.min(0.2 * k, 1);
+    if (dis > 0.995) { ctx.clearRect(0, 0, W, H); ctx.drawImage(sub, ox, oy); return; } // fully dissolved: just the photo
+    o.fill(0);
+    const a = ((1 - dis) * 255) | 0, drift = dis * 90;
     for (let i = 0; i < N; i++) {
       if (t >= delay[i]) {
         vx[i] += (hx[i] - px[i]) * 0.06 * k; vy[i] += (hy[i] - py[i]) * 0.06 * k;
@@ -61,12 +67,13 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
         vx[i] *= damp; vy[i] *= damp;
         px[i] += vx[i] * k; py[i] += vy[i] * k;
       }
-      const X = px[i] | 0, Y = py[i] | 0;
+      const X = (px[i] + dirx[i] * drift) | 0, Y = (py[i] + diry[i] * drift - dis * 40) | 0;
       if (X < 0 || Y < 0 || X >= W - DOT || Y >= H - DOT) continue;
       const r = col[i * 3], g = col[i * 3 + 1], b = col[i * 3 + 2];
-      for (let yy = 0; yy < DOT; yy++) for (let xx = 0, p = ((Y + yy) * W + X) * 4; xx < DOT; xx++, p += 4) { o[p] = r; o[p + 1] = g; o[p + 2] = b; o[p + 3] = 255; }
+      for (let yy = 0; yy < DOT; yy++) for (let xx = 0, p = ((Y + yy) * W + X) * 4; xx < DOT; xx++, p += 4) { o[p] = r; o[p + 1] = g; o[p + 2] = b; o[p + 3] = a; }
     }
     ctx.putImageData(buf, 0, 0);
+    if (dis > 0.005) { ctx.globalAlpha = dis; ctx.drawImage(sub, ox, oy); ctx.globalAlpha = 1; }
     // under the pointer the particles part and the original portrait shows through a soft circle
     const on = ptr.x > -1e3;
     if (on) { lx = ptr.x; ly = ptr.y; }
@@ -103,7 +110,7 @@ export function createPortrait(canvas, plateVid, url = '/me-art.webp') {
   const apply = () => {
     cancelAnimationFrame(frame);
     if (!N) return;
-    if (mq.matches) { plateVid.pause(); plateVid.classList.remove('on'); px.set(hx); py.set(hy); draw(0); }
+    if (mq.matches) { plateVid.pause(); plateVid.classList.remove('on'); px.set(hx); py.set(hy); dis = 1; draw(0); }
     else { plateVid.play().catch(() => {}); last = performance.now(); frame = requestAnimationFrame(loop); }
   };
   mq.addEventListener('change', apply);
