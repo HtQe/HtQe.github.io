@@ -135,7 +135,7 @@ const en = {
     title: 'Education',
     // [num, title, keyword, detail, live]
     items: [
-      ['92.2%', 'Tawjihi', 'Literary stream', ''],
+      ['91.4%', 'Tawjihi', 'Literary stream', ''],
       ['2025', "Bachelor's", 'Management Information Systems', 'University of Jordan · Very Good'],
       ['2029', "Master's", 'Business Informatics', 'University of Jordan · in progress, expected 2029', true],
     ],
